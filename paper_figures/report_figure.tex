@@ -1,0 +1,131 @@
+% Self-contained vector chart. Preamble: \usepackage{tikz}
+% Each coordinate below is (strike in dollars, value in the displayed units).
+\begingroup
+\definecolor{gridFive}{HTML}{A4472E}
+\definecolor{gridNine}{HTML}{006A65}
+\definecolor{gridInk}{HTML}{263536}
+\definecolor{gridLine}{HTML}{D8DEDB}
+\begin{tikzpicture}[x=1pt,y=1pt,
+    font=\sffamily\fontsize{8}{9}\selectfont, text=gridInk,
+    every node/.style={inner sep=0pt,outer sep=0pt},
+    five/.style={draw=gridFive,line width=1.05pt,dash pattern=on 3.3pt off 1.65pt,line join=round},
+    nine/.style={draw=gridNine,line width=1.15pt,line join=round}]
+  \path[use as bounding box] (0,0) rectangle (395,118);
+  \node[anchor=west,font=\sffamily\bfseries\fontsize{8.7}{10}\selectfont]
+      at (1,112) {A\quad Fitted call curvature (per dollar)};
+  \node[anchor=west,font=\sffamily\bfseries\fontsize{8.7}{10}\selectfont]
+      at (205,112) {B\quad \$1-wing butterfly price (cents/share)};
+
+  % Panel A: per-dollar curvature. Both panels mark the selected center strike of $115.
+  \begin{scope}[shift={(24pt,47pt)}]
+    \begin{scope}[x=16.5000pt,y=310pt]
+      \begin{scope}[shift={(-110,0)}]
+        \draw[gridLine,line width=.32pt] (110,-0.05) -- (120,-0.05);
+        \node[anchor=east,xshift=-3pt] at (110,-0.05) {\(-0.05\)};
+        \draw[gridInk!70,line width=.48pt] (110,0) -- (120,0);
+        \node[anchor=east,xshift=-3pt] at (110,0) {\(0\)};
+        \draw[gridLine,line width=.32pt] (110,0.05) -- (120,0.05);
+        \node[anchor=east,xshift=-3pt] at (110,0.05) {\(0.05\)};
+        \draw[gridLine,line width=.32pt] (110,0.1) -- (120,0.1);
+        \node[anchor=east,xshift=-3pt] at (110,0.1) {\(0.10\)};
+        \draw[gridLine,line width=.32pt] (110,0.15) -- (120,0.15);
+        \node[anchor=east,xshift=-3pt] at (110,0.15) {\(0.15\)};
+        \draw[gridInk!45,densely dotted,line width=.45pt] (115,-0.085) -- (115,0.166);
+        \node[yshift=-5.8pt] at (110,-0.085) {110};
+        \node[yshift=-5.8pt] at (112,-0.085) {112};
+        \node[yshift=-5.8pt] at (115,-0.085) {115};
+        \node[yshift=-5.8pt] at (118,-0.085) {118};
+        \node[yshift=-5.8pt] at (120,-0.085) {120};
+        \draw[five] plot coordinates {
+            (110.0,-0.00000) (110.2,0.01605) (110.4,0.03206) (110.6,0.04732) (110.8,0.06118)
+            (111.0,0.07302) (111.2,0.08235) (111.4,0.08876) (111.6,0.09199) (111.8,0.09188)
+            (112.0,0.08846) (112.2,0.08184) (112.4,0.07231) (112.6,0.06024) (112.8,0.04611)
+            (113.0,0.03049) (113.2,0.01400) (113.4,-0.00272) (113.6,-0.01899) (113.8,-0.03419)
+            (114.0,-0.04771) (114.2,-0.05902) (114.4,-0.06766) (114.6,-0.07327) (114.8,-0.07560)
+            (115.0,-0.07452) (115.2,-0.07001) (115.4,-0.06218) (115.6,-0.05124) (115.8,-0.03751)
+            (116.0,-0.02140) (116.2,-0.00339) (116.4,0.01596) (116.6,0.03607) (116.8,0.05632)
+            (117.0,0.07611) (117.2,0.09482) (117.4,0.11190) (117.6,0.12682) (117.8,0.13914)
+            (118.0,0.14848) (118.2,0.15454) (118.4,0.15715) (118.6,0.15618) (118.8,0.15165)
+            (119.0,0.14364) (119.2,0.13233) (119.4,0.11800) (119.6,0.10100) (119.8,0.08171)
+            (120.0,0.06061)
+        };
+        \draw[fill=white,draw=gridFive,line width=.8pt] (110,-0.00000) circle[radius=2.25pt];
+        \draw[fill=white,draw=gridFive,line width=.8pt] (120,0.06061) circle[radius=2.25pt];
+        \draw[nine] plot coordinates {
+            (110.0,-0.00000) (110.2,0.00719) (110.4,0.01400) (110.6,0.02012) (110.8,0.02530)
+            (111.0,0.02936) (111.2,0.03220) (111.4,0.03380) (111.6,0.03420) (111.8,0.03350)
+            (112.0,0.03184) (112.2,0.02940) (112.4,0.02638) (112.6,0.02299) (112.8,0.01943)
+            (113.0,0.01587) (113.2,0.01248) (113.4,0.00936) (113.6,0.00662) (113.8,0.00432)
+            (114.0,0.00248) (114.2,0.00111) (114.4,0.00019) (114.6,-0.00029) (114.8,-0.00035)
+            (115.0,0.00000) (115.2,0.00075) (115.4,0.00192) (115.6,0.00356) (115.8,0.00572)
+            (116.0,0.00847) (116.2,0.01189) (116.4,0.01608) (116.6,0.02110) (116.8,0.02702)
+            (117.0,0.03386) (117.2,0.04160) (117.4,0.05018) (117.6,0.05947) (117.8,0.06928)
+            (118.0,0.07936) (118.2,0.08940) (118.4,0.09905) (118.6,0.10790) (118.8,0.11553)
+            (119.0,0.12151) (119.2,0.12544) (119.4,0.12693) (119.6,0.12567) (119.8,0.12139)
+            (120.0,0.11395)
+        };
+        \draw[fill=gridNine,draw=none] (110,-0.00000) circle[radius=1.45pt];
+        \draw[fill=gridNine,draw=none] (115,0.00000) circle[radius=1.45pt];
+        \draw[fill=gridNine,draw=none] (120,0.11395) circle[radius=1.45pt];
+      \end{scope}
+    \end{scope}
+  \end{scope}
+  % Panel B: butterfly price in cents per share. Both panels mark the selected center strike of $115.
+  \begin{scope}[shift={(223pt,47pt)}]
+    \begin{scope}[x=18.3333pt,y=3.1pt]
+      \begin{scope}[shift={(-110,0)}]
+        \draw[gridLine,line width=.32pt] (110,-5) -- (119,-5);
+        \node[anchor=east,xshift=-3pt] at (110,-5) {\(-5\)};
+        \draw[gridInk!70,line width=.48pt] (110,0) -- (119,0);
+        \node[anchor=east,xshift=-3pt] at (110,0) {\(0\)};
+        \draw[gridLine,line width=.32pt] (110,5) -- (119,5);
+        \node[anchor=east,xshift=-3pt] at (110,5) {\(5\)};
+        \draw[gridLine,line width=.32pt] (110,10) -- (119,10);
+        \node[anchor=east,xshift=-3pt] at (110,10) {\(10\)};
+        \draw[gridLine,line width=.32pt] (110,15) -- (119,15);
+        \node[anchor=east,xshift=-3pt] at (110,15) {\(15\)};
+        \draw[gridInk!45,densely dotted,line width=.45pt] (115,-8.5) -- (115,16.6);
+        \node[yshift=-5.8pt] at (110,-8.5) {110};
+        \node[yshift=-5.8pt] at (112,-8.5) {112};
+        \node[yshift=-5.8pt] at (115,-8.5) {115};
+        \node[yshift=-5.8pt] at (117,-8.5) {117};
+        \node[yshift=-5.8pt] at (119,-8.5) {119};
+        \draw[five] plot coordinates {
+            (110.0,0.138) (110.2,1.598) (110.4,3.057) (110.6,4.449) (110.8,5.713)
+            (111.0,6.795) (111.2,7.647) (111.4,8.233) (111.6,8.527) (111.8,8.517)
+            (112.0,8.202) (112.2,7.594) (112.4,6.718) (112.6,5.608) (112.8,4.309)
+            (113.0,2.872) (113.2,1.355) (113.4,-0.183) (113.6,-1.681) (113.8,-3.079)
+            (114.0,-4.322) (114.2,-5.361) (114.4,-6.152) (114.6,-6.662) (114.8,-6.867)
+            (115.0,-6.756) (115.2,-6.326) (115.4,-5.586) (115.6,-4.557) (115.8,-3.267)
+            (116.0,-1.755) (116.2,-0.065) (116.4,1.750) (116.6,3.637) (116.8,5.537)
+            (117.0,7.393) (117.2,9.149) (117.4,10.751) (117.6,12.151) (117.8,13.306)
+            (118.0,14.181) (118.2,14.747) (118.4,14.987) (118.6,14.889) (118.8,14.455)
+            (119.0,13.691)
+        };
+        \draw[nine] plot coordinates {
+            (110.0,0.001) (110.2,0.647) (110.4,1.266) (110.6,1.827) (110.8,2.309)
+            (111.0,2.694) (111.2,2.972) (111.4,3.139) (111.6,3.198) (111.8,3.156)
+            (112.0,3.025) (112.2,2.820) (112.4,2.560) (112.6,2.260) (112.8,1.940)
+            (113.0,1.616) (113.2,1.302) (113.4,1.009) (113.6,0.748) (113.8,0.525)
+            (114.0,0.343) (114.2,0.205) (114.4,0.110) (114.6,0.060) (114.8,0.052)
+            (115.0,0.087) (115.2,0.166) (115.4,0.292) (115.6,0.467) (115.8,0.697)
+            (116.0,0.988) (116.2,1.346) (116.4,1.779) (116.6,2.292) (116.8,2.887)
+            (117.0,3.566) (117.2,4.326) (117.4,5.157) (117.6,6.046) (117.8,6.975)
+            (118.0,7.920) (118.2,8.851) (118.4,9.735) (118.6,10.535) (118.8,11.212)
+            (119.0,11.728)
+        };
+        \fill[gridFive] (115,-6.756) circle[radius=1.6pt];
+        \fill[gridNine] (115,0.087) circle[radius=1.6pt];
+        \node[anchor=east,text=gridFive,fill=white,inner sep=.7pt] at (114.44,-7.42) {\(-6.76\)};
+        \node[anchor=south west,text=gridNine,fill=white,inner sep=.7pt] at (115.12,.55) {\(+0.09\)};
+      \end{scope}
+    \end{scope}
+  \end{scope}
+  \draw[five] (29,96) -- (41,96);
+  \node[anchor=west] at (44,96) {5 checks};
+  \draw[nine] (84,96) -- (96,96);
+  \node[anchor=west] at (99,96) {9 checks};
+  \node at (106.5,3.9) {Strike (\$)};
+  \node at (305.5,3.9) {Center strike (\$)};
+\end{tikzpicture}
+\endgroup

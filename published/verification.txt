@@ -1,0 +1,10 @@
+Saved fits: 6240. Matched noise draws: 120 per scenario.
+Independent call-mixture price agreement (max absolute dollars): 1.42e-14.
+Five-point price finite difference vs analytic curvature at 201 strikes (one fitted curve), maximum absolute difference: 9.58e-10 per dollar.
+All-fit maximum hard-node feasibility shortfall: 5.64e-16 per dollar.
+All-fit largest absolute primal-dual objective gap, recovered in original weight space: 2.92e-13.
+All-fit maximum absolute stationarity residual: 6.03e-09.
+Primary uncontrolled and soft fits audited: 840.
+Recomputed original 4,096-point audit (max abs error): curvature 1.67e-16 per dollar, $1-half-width butterfly credit 7.11e-12 cents.
+Increasing audit to 32,768 midpoint strikes plus endpoints (max abs change over fits): curvature 0.0002 per dollar, $1-half-width butterfly credit 0.0532 cents.
+Curvature failure classifications changed: 0/840. One-cent butterfly credit classifications changed: 0/840.

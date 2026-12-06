@@ -1,0 +1,98 @@
+% Requires \usepackage{tikz}. The data are in the figure so the .tex file is self-contained.
+\begin{figure}[htbp]
+  \centering
+  \begingroup
+  \definecolor{sgInk}{HTML}{243B3A}
+  \definecolor{sgGrid}{HTML}{D3DCDA}
+  \definecolor{sgMean}{HTML}{126C6C}
+  \definecolor{sgLow}{HTML}{475861}
+  \definecolor{sgHigh}{HTML}{A95532}
+  \begin{tikzpicture}[x=1in,y=1in, text=sgInk,
+      every node/.style={inner sep=0pt,outer sep=0pt,font=\sffamily\fontsize{7.3}{8.1}\selectfont},
+      tick/.style={font=\sffamily\fontsize{6.8}{7.2}\selectfont},
+      low/.style={sgLow,line width=.85pt,densely dotted},
+      high/.style={sgHigh,line width=.75pt,dashed},
+      mean/.style={sgMean,line width=1.1pt}]
+    \path[use as bounding box] (0,0) rectangle (5.34,1.52);
+    \node[anchor=west,font=\sffamily\bfseries\fontsize{8}{8.8}\selectfont] at (.02,1.46)
+      {(a) Clean call price (\$/share)};
+    \node[anchor=west,font=\sffamily\bfseries\fontsize{8}{8.8}\selectfont] at (2.77,1.46)
+      {(b) Quote error (cents/share)};
+
+    % Left panel. Coordinates are strike in dollars and call price in dollars.
+    \begin{scope}[shift={(.27,.32)}]
+      \begin{scope}[x=.0545in,y=.047in,shift={(-80,0)}]
+        \foreach \yy in {0,5,10,15,20}{
+          \draw[sgGrid,line width=.3pt] (80,\yy)--(120,\yy);
+          \node[tick,anchor=east,xshift=-3pt] at (80,\yy) {\yy};
+        }
+        \foreach \xx in {80,90,100,110,120}{
+          \draw[sgInk,line width=.3pt] (\xx,0)--++(0pt,-2pt);
+          \node[tick,anchor=north,yshift=-3pt] at (\xx,0) {\xx};
+        }
+        \draw[low] plot coordinates {
+          (80,20.00280) (81,19.00497) (82,18.00857) (83,17.01436) (84,16.02339)
+          (85,15.03709) (86,14.05731) (87,13.08640) (88,12.12721) (89,11.18313)
+          (90,10.25802) (91,9.35614) (92,8.48204) (93,7.64041) (94,6.83587)
+          (95,6.07279) (96,5.35510) (97,4.68607) (98,4.06819) (99,3.50308)
+          (100,2.99137) (101,2.53273) (102,2.12593) (103,1.76891) (104,1.45889)
+          (105,1.19255) (106,0.96617) (107,0.77580) (108,0.61741) (109,0.48700)
+          (110,0.38076) (111,0.29508) (112,0.22670) (113,0.17267) (114,0.13040)
+          (115,0.09765) (116,0.07252) (117,0.05341) (118,0.03902) (119,0.02828)
+          (120,0.02034)};
+        \draw[high] plot coordinates {
+          (80,20.74921) (81,19.87391) (82,19.01370) (83,18.16957) (84,17.34247)
+          (85,16.53332) (86,15.74299) (87,14.97231) (88,14.22200) (89,13.49276)
+          (90,12.78518) (91,12.09978) (92,11.43700) (93,10.79718) (94,10.18059)
+          (95,9.58741) (96,9.01771) (97,8.47150) (98,7.94869) (99,7.44914)
+          (100,6.97259) (101,6.51875) (102,6.08724) (103,5.67763) (104,5.28943)
+          (105,4.92211) (106,4.57509) (107,4.24776) (108,3.93946) (109,3.64953)
+          (110,3.37727) (111,3.12199) (112,2.88296) (113,2.65947) (114,2.45079)
+          (115,2.25620) (116,2.07501) (117,1.90650) (118,1.74999) (119,1.60481)
+          (120,1.47031)};
+        \draw[mean] plot coordinates {
+          (80,20.37600) (81,19.43944) (82,18.51114) (83,17.59196) (84,16.68293)
+          (85,15.78520) (86,14.90015) (87,14.02935) (88,13.17461) (89,12.33795)
+          (90,11.52160) (91,10.72796) (92,9.95952) (93,9.21880) (94,8.50823)
+          (95,7.83010) (96,7.18640) (97,6.57878) (98,6.00844) (99,5.47611)
+          (100,4.98198) (101,4.52574) (102,4.10659) (103,3.72327) (104,3.37416)
+          (105,3.05733) (106,2.77063) (107,2.51178) (108,2.27843) (109,2.06827)
+          (110,1.87902) (111,1.70854) (112,1.55483) (113,1.41607) (114,1.29059)
+          (115,1.17693) (116,1.07376) (117,0.97996) (118,0.89451) (119,0.81655)
+          (120,0.74533)};
+      \end{scope}
+    \end{scope}
+    \foreach \y/\sty/\lab in {1.28/high/{35\% volatility},1.10/mean/{50/50 average},.92/low/{15\% volatility}}{
+      \draw[\sty] (1.53,\y)--(1.73,\y);
+      \node[anchor=west,tick] at (1.78,\y) {\lab};
+    }
+    \node at (1.36,.045) {Strike (\$)};
+
+    % Right panel. Values are the actual 20 price errors in cents for simulation index 92.
+    \begin{scope}[shift={(3.02,.865)}]
+      \begin{scope}[x=.0545in,y=.024in,shift={(-80,0)}]
+        \foreach \yy/\ticktext in {-20/{\textminus 20},-10/{\textminus 10},0/0,10/10,20/20}{
+          \draw[sgGrid,line width=.3pt] (80,\yy)--(120,\yy);
+          \node[tick,anchor=east,xshift=-3pt] at (80,\yy) {\ticktext};
+        }
+        \draw[sgInk,line width=.42pt] (80,0)--(120,0);
+        \foreach \xx in {80,90,100,110,120}{
+          \node[tick,anchor=north,yshift=-3pt] at (\xx,-22.7) {\xx};
+        }
+        \foreach \kk/\err in {
+          80.000000/-4.80125, 82.105263/4.71450, 84.210526/0.56449, 86.315789/7.62722,
+          88.421053/-10.22778, 90.526316/12.78062, 92.631579/-2.44474, 94.736842/-0.00598,
+          96.842105/0.94940, 98.947368/2.38964, 101.052632/4.23066, 103.157895/4.53099,
+          105.263158/-11.36167, 107.368421/-16.55937, 109.473684/13.31727, 111.578947/-17.86991,
+          113.684211/-4.77009, 115.789474/-3.43221, 117.894737/-20.71268, 120.000000/15.37920}{
+          \draw[sgMean,line width=.55pt] (\kk,0)--(\kk,\err);
+          \fill[sgMean] (\kk,\err) circle[radius=1.25pt];
+        }
+      \end{scope}
+    \end{scope}
+    \node at (4.11,.045) {Strike (\$)};
+  \end{tikzpicture}
+  \endgroup
+  \caption{The clean curve averages the two Black--Scholes prices at each strike. Each point in the right panel gives the observed price minus the clean price for one of the 20 quotes in simulated dataset 92.}
+  \label{fig:data-generation}
+\end{figure}
